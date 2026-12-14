@@ -32,7 +32,8 @@ footer{font-size:12px;opacity:.85;margin-top:28px;line-height:1.7}
   <p class="hint" id="hint" hidden>カードを <b>長おし</b> すると「写真に保存」できます</p>
   <a class="btn" id="dl" download="tsukamaero-card.png" hidden>カードを保存する</a>
   <div class="err" id="err" hidden>カードを 読みこめませんでした。<br>QRコードを もういちど 読みとってみてください。</div>
-  <footer>つくって、つかまえろ！<br>AS作品制作2　キャトルミューティレーション<br>このカードの中身は、このページのアドレス（URL）の中にだけ入っています。どこにも送られません。</footer>
+  <div class="err" id="wait" hidden>カードは まだ じゅんび中です。<br>てんじの ばしょの パソコンから とどくのを まっています。<br>しばらくしてから、この ページを もういちど ひらいてね。<br><small>（この ページを ブックマークするか、スクリーンショットして おいてね）</small></div>
+  <footer>つくって、つかまえろ！<br>AS作品制作2　キャトルミューティレーション<br><span id="ft">このカードの中身は、このページのアドレス（URL）の中にだけ入っています。どこにも送られません。</span></footer>
 </main>
 <canvas id="card" width="1260" height="1760" hidden></canvas>
 <script>
@@ -285,10 +286,20 @@ function ecDecode(hash){var h=String(hash||'').replace(/^#/,'');if(h.charAt(0)!=
   return ecInflate(ecUnb64u(h.slice(1))).then(ecUnpack);}
 
 window.addEventListener('hashchange',function(){location.reload();});
+/* round157：短い QR（?c=カード番号）… カードの 中身は クラウドから もらう */
+var EC_API='https://script.google.com/macros/s/AKfycbwCTg1wjLRWg_NP3aRkb1GuFJo2W-GE-sFHJ40c4Slv0qwJAFRee18jNHyHdz4T0gueDA/exec';
+function ecSource(){var m=/[?&]c=([a-z0-9]{8,16})(?:&|$)/.exec(location.search);if(!m)return Promise.resolve(location.hash);
+  $('ft').textContent='このカードは、てんじの きねんに インターネット上に ほぞんしています。';
+  return new Promise(function(ok,ng){var n=0;
+    function again(){n++;if(n>36){$('load').hidden=true;$('wait').hidden=false;return;}$('load').innerHTML='カードを じゅんびしています…<br><small>すこし まってね</small>';setTimeout(go,n<6?5000:15000);}
+    function go(){if(!/^https:\/\//.test(EC_API)){again();return;}
+      fetch(/\/exec$/.test(EC_API)?EC_API+'?id='+m[1]:EC_API+'/c/'+m[1],{cache:'no-store'}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('http '+r.status);return r.text();})
+        .then(function(t){if(t&&t.charAt(0)==='1')ok('#'+t);else again();},function(){again();});}
+    go();});}
 (function(){
   function fail(e){try{console.warn(e);}catch(x){}$('load').hidden=true;$('err').hidden=false;}
   function loaded(im){return new Promise(function(ok){if(im.complete&&im.naturalWidth)ok();else{im.onload=ok;im.onerror=ok;}});}
-  ecDecode(location.hash).then(function(D){
+  ecSource().then(ecDecode).then(function(D){
     if(!TYPES[D.t])D.t='hen';if(!ATTR[D.a])D.a='kira';
     // 絵：線をもとどおりに描いて、まわりの空白を切りとる（ゲームと同じ）
     var EK=3,EW=600*EK;var src=document.createElement('canvas');src.width=EW;src.height=EW;var x=src.getContext('2d',{willReadFrequently:true});x.scale(EK,EK); /* round121：3ばいで 描いて ギザギザを なくす */
