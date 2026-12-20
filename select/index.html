@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>SELECT 再現版</title>
+    <meta
+      name="claude:search"
+      content="会社員が競走馬に転生するノベルゲームSELECTのWEB再現版。チームが作ったドット絵と効果音を使い、物語を読むノベルパートと、調教・レース・脱出を遊ぶ操作パートに分かれている。クリックだけで遊べる。"
+    />
+    <meta name="description" content="会社員が競走馬に転生する、ドット絵のノベルゲーム。スマホでもパソコンでも遊べます。" />
+    <meta name="theme-color" content="#111111" />
+    <!-- ホーム画面に追加すると、アプリのように全画面で開く -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SELECT" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="icon" href="a/icon.png" />
+    <link rel="apple-touch-icon" href="a/icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- 絵：芝田・髙畠、音：藤島、物語：中村、システム：吉村（元のUnity版） -->
+    <main id="stage">
+      <div id="view">
+        <div id="bg"></div>
+        <div id="fg"></div>
+        <canvas id="cv" width="320" height="180"></canvas>
+        <div id="veil"></div>
+        <div id="hud">
+          <div id="gauge" class="pl">
+            <p><span>★人間友好度</span><b id="gv">70</b></p>
+            <i id="gb"></i>
+          </div>
+          <div id="stat" class="pl"></div>
+        </div>
+      </div>
+      <!-- スマホを縦に持った時の、レースと調教の押す場所 -->
+      <div id="push">ここを押す</div>
+      <div id="box" role="button" tabindex="0" aria-label="次へ進む">
+        <div id="name"></div>
+        <div id="txt"></div>
+        <div id="next">▼</div>
+      </div>
+      <div id="cho"></div>
+      <div id="pan"></div>
+      <div id="tool"><button id="skip">スキップ</button><button id="mute">音 入</button><button id="full">全画面</button></div>
+    </main>
+    <div id="xroot">
+      <div id="xstage">
+        <canvas id="xcv" width="320" height="180" tabindex="0" aria-label="SELECT 脱出編 ゲーム画面"></canvas>
+        <div id="xhud"></div>
+        <div id="xlog"></div>
+        <div id="xwin"><u></u><img alt="" /></div>
+        <div id="xbox">
+          <div id="xname"></div>
+          <div id="xtxt"></div>
+          <div id="xnext">▼</div>
+        </div>
+        <div id="xcho"></div>
+        <div id="xnum">
+          <div>
+            <div id="xdsp"></div>
+            <div id="xkeys"></div>
+          </div>
+        </div>
+        <div id="xttl"></div>
+        <div id="xveil"></div>
+        <button id="xmute">音 入</button>
+      </div>
+      <div id="xpad">
+        <div><button id="xbL" aria-label="左へ">←</button><button id="xbR" aria-label="右へ">→</button></div>
+        <div><button id="xbD" aria-label="隠れる">隠れる</button><button id="xbA">決定</button></div>
+      </div>
+    </div>
+    <div id="toasts" aria-live="polite"></div>
+    <script>
+      if (location.protocol !== 'file:')
+        document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">');
+      if (location.protocol === 'file:') document.write('<script src="js/assets.js"><\/script>');
+    </script>
+    <script src="js/game.js"></script>
+  </body>
+</html>

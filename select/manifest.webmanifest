@@ -1,0 +1,11 @@
+{
+  "name": "SELECT",
+  "short_name": "SELECT",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [{ "src": "a/icon.png", "sizes": "512x512", "type": "image/png" }]
+}
